@@ -18,7 +18,9 @@ Both of these parts are configured within the application start (Global.asax):
 
 ## Action Per Controller
 
-Action per controller means you are only dealing with the GET/POST parts of any action.  The reason for this is it keeps the controllers less bloated, and usually translates one to one with business conversations or domain interactions.
+Action per controller means you are only dealing with the GET/POST parts of any action.  The reason for this is it keeps the controllers less bloated, and usually translates one to one with business conversations or domain interactions.  This ties in nicely with validation, as you can then isolate validation rules for the actions you are performing, instead of having to know the explicit actions that caused state change within your domain.  
+
+For example, when you "Save" something, what has happened on your object?  What specific conditions need to be considered when calling "Save"?  All of them?  What if you only had to validate the action you were performing?  That creates much less thought in validation of state.  Adding a new item, you really only have to be concerned with required fields, and unique values.  That's only two things that need consideration in this controller's behaviour which keeps the logic clear and also will usually only have one reason to change.
 
 Here is an example:
 
