@@ -15,4 +15,3 @@ Both of these parts are configured within the application start (Global.asax):
     SetControllerFactoryToActionPerControllerFactory(container);
 
     SetViewEngineToFeatureFolderStructure();
-
