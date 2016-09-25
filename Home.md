@@ -49,3 +49,46 @@ Here is an example:
 
         return RedirectToAction("Index", "Home");
     }
+
+## Fluent Validation of the Model
+
+Why fluent?  It's easy to read, configure and extend.  Done right, there's no obtrusive parts that need to be considered in your controller or view model designs.
+
+Here's an example of a unique check when adding a brew:
+
+    public class AddBrewViewModelValidator : AbstractValidator<AddBrewViewModel>
+    {
+        private readonly BrewContext _brewContext;
+
+        public AddBrewViewModelValidator(BrewContext brewContext)
+        {
+            _brewContext = brewContext;
+
+            RuleFor(x => x.Name)
+                .Must(BeAUniqueName)
+                .WithMessage("That brew name is already taken; please try another.");
+        }
+
+        public bool BeAUniqueName(string name)
+        {
+            return !_brewContext.Brews.Any(x => x.Name == name);
+        }
+    }
+
+Pretty simple hey?  By hooking into the MVC ModelValidatorProviders, this configuration is quite trivial:
+
+    ModelValidatorProviders.Providers.Add(
+        new FluentValidationModelValidatorProvider(container.Resolve<IValidatorFactory>())
+        {
+            AddImplicitRequiredValidator = false
+        });
+
+Of course there's some dependency injection work to get this up and running as well, but once it's done it's out the way.  Check out the Infrastructure\Validation\AutofacValidatorFactory and FluentValidatorModule to see how the validators are resolved.  When all of this is wired up, your validation in controller actions looks like this:
+
+    [HttpPost]
+    public ActionResult Add(AddBrewViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+    ...
+    }
