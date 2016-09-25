@@ -15,3 +15,35 @@ Both of these parts are configured within the application start (Global.asax):
     SetControllerFactoryToActionPerControllerFactory(container);
 
     SetViewEngineToFeatureFolderStructure();
+
+## Action Per Controller
+
+Action per controller means you are only dealing with the GET/POST parts of any action.  The reason for this is it keeps the controllers less bloated, and usually translates one to one with business conversations or domain interactions.
+
+Here is an example:
+
+        private readonly BrewContext _context;
+
+        public AddBrewController(BrewContext context)
+        {
+            _context = context;
+        }
+
+        public ActionResult Add()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult Add(AddBrewViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var brewToAdd = new Domain.Brew(model.Name);
+
+            _context.Set<Domain.Brew>().Add(brewToAdd);
+            _context.SaveChanges();
+
+            return RedirectToAction("Index", "Home");
+        }
