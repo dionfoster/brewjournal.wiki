@@ -22,7 +22,7 @@ Action per controller means you are only dealing with the GET/POST parts of any 
 
 Here is an example:
 
-            private readonly BrewContext _context;
+    private readonly BrewContext _context;
 
     public AddBrewController(BrewContext context)
     {
