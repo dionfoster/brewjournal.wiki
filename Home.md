@@ -22,28 +22,28 @@ Action per controller means you are only dealing with the GET/POST parts of any 
 
 Here is an example:
 
-        private readonly BrewContext _context;
+            private readonly BrewContext _context;
 
-        public AddBrewController(BrewContext context)
-        {
-            _context = context;
-        }
+    public AddBrewController(BrewContext context)
+    {
+        _context = context;
+    }
 
-        public ActionResult Add()
-        {
-            return View();
-        }
+    public ActionResult Add()
+    {
+        return View();
+    }
 
-        [HttpPost]
-        public ActionResult Add(AddBrewViewModel model)
-        {
-            if (!ModelState.IsValid)
-                return View(model);
+    [HttpPost]
+    public ActionResult Add(AddBrewViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
 
-            var brewToAdd = new Domain.Brew(model.Name);
+        var brewToAdd = new Domain.Brew(model.Name);
 
-            _context.Set<Domain.Brew>().Add(brewToAdd);
-            _context.SaveChanges();
+        _context.Set<Domain.Brew>().Add(brewToAdd);
+        _context.SaveChanges();
 
-            return RedirectToAction("Index", "Home");
-        }
+        return RedirectToAction("Index", "Home");
+    }
